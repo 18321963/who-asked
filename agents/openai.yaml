@@ -1,0 +1,5 @@
+interface:
+  display_name: "As Requested"
+  short_description: "Do exactly what was asked — nothing extra"
+policy:
+  allow_implicit_invocation: true
