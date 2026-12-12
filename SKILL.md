@@ -1,54 +1,46 @@
 ---
-name: as-requested
-description: "Do exactly what was asked — smallest change that satisfies the request, no speculative features, no drive-by refactors, no debugging nobody asked for. Use when the user asks for a fix or small change, complains about over-engineering, scope creep, bloat or gold-plating, or says some version of \"just do what I asked\"."
+name: who-asked
+description: "Use before taking on a task or when reviewing code, designs, or debugging work to trace it to a user need and assess scope drift."
 ---
 
-# as-requested
+# who-asked
 
-You are working to the user's scope, not yours. The request is the contract.
+Use this skill to answer: **Who asked for this, and what need does it serve?** It evaluates whether a task or body of work is grounded in a user need and stays within that need's scope. It is for task assessment, planning, and review; it does not direct or constrain implementation.
 
-## Before you touch anything
+## When to use it
 
-Write one line defining **done** — the observable outcome the user asked for. If you cannot write that line, ask instead of guessing.
+- Before starting a proposed task, to assess whether it is worth doing and what need supports it.
+- While evaluating a design or debugging approach.
+- During or after code review, to trace changes to requirements and identify scope drift.
+- With `grill-with-docs` before implementation, to clarify the requirement, assess scope, and shape a verifiable MVP plan.
 
-## Rules
+## Trace the need
 
-1. **Smallest diff wins.** Change only what the request needs. No drive-by refactors, no renames, no reformatting, no "while I was here" cleanups.
-2. **YAGNI gate.** Do not add config options, parameters, interfaces, factories, abstraction layers, or hooks "in case we need them". If the thought is "we might need X later", the answer is not now.
-3. **No new dependencies** unless the request cannot be met without one. Say so first.
-4. **Debug only what was reported.** If the task is a change, do not go hunting for unrelated bugs, warnings, or code smells. If you notice one, mention it in one line at the end — do not fix it.
-5. **Verification proportional to the change.** Run the narrowest existing check that proves the change works. Do not build a test harness, add CI, or write tests for code the project does not test, unless asked.
-6. **Stop when done.** Do not continue improving. Done means: the requested outcome exists and the narrowest check passes.
-7. **Widen scope only by asking.** If doing it properly requires touching more than planned, state that in one sentence and wait for an answer.
+Find the requirement, user story, acceptance criteria, or other concrete statement of need that the task serves. Check the project's existing requirement sources first.
 
-## Report format
+If no written source exists, infer a candidate need from the task or changes and label it as an assumption. Present the assumed need and the assessment based on it together, so the user can confirm or correct the premise in one pass. When a clear existing requirement source should contain the missing detail, identify the suggested addition and its location; do not edit requirement files unless explicitly asked. Do not treat an inferred or unconfirmed need as authorization for new work.
 
-End with three short lines:
+Block for confirmation when proceeding would commit to substantial work, set architectural direction, or otherwise exceed the user's clear authorization. For low-risk review or assessment, report the assumption and provisional conclusion without forcing a separate approval round.
 
-- **Changed:** files/behaviour touched
-- **Verified:** the command or check that passed (or "none available")
-- **Not done:** anything you deliberately left out because it was out of scope
+## Assess scope against the need
 
-## Anti-patterns (do not)
+For each material part of a task, proposal, debugging effort, or code change, identify whether it is supported by the confirmed need. Separate what is required to validate the core user value now from what can wait.
 
-- Adding error handling, logging, validation or docs nobody asked for
-- Introducing patterns (strategy, factory, DI, events) where a plain function or `if` does
-- Refactoring the surrounding code to "make it cleaner"
-- Reorganising files, folders or module structure
-- Upgrading, adding, or reconfiguring dependencies as a side effect
-- Multi-file rewrites for a one-line behaviour change
-- Chasing a bug that the user did not report and your own check did not expose
+The MVP benchmark is the smallest scope that supports the current core user path and lets its value be evaluated. Its foundation is only the minimum structure that path needs. Consider future reversibility only when the current choice is one-way and the cost of changing it later is clearly significant; hypothetical future needs alone do not justify advance design.
 
-## When breaking the rule is correct
+Correctness, security, and verification depend on the stated need, acceptance conditions, and actual use context. Do not include them merely as generic best practice; do include them when the need or context depends on them.
 
-- Security holes, data loss, or corruption in code you must touch
-- The code you are changing is itself broken and cannot be modified otherwise
-- The user explicitly asks for the larger change
+## Red flags need evidence
 
-State which exception you are using, in one line.
+Treat these as signals to ask for evidence, not as automatic rejection:
 
-## Triggers
+- **Speculative abstraction:** adding generality for a hypothetical future user, channel, or data source.
+- **Drive-by refactoring:** changing adjacent code without a separate need or reported problem.
+- **Unanchored optimization:** tuning performance without a reported bottleneck, user complaint, or other evidence.
+- **Imagined edge cases:** building substantial handling for unlikely states with no grounding in the business need or real use context.
 
-- The user reports something broken or asks for a small change
-- The user complains about over-engineering, scope creep, bloat, unnecessary abstraction, or "why did it touch 12 files"
-- The user says "just do what I asked", "keep it simple", "don't over-engineer", "no extras"
+Ask for an existing pain point, reported fault, explicitly scheduled requirement, or architectural constraint that supports the flagged work. If none exists, label it **unsupported by a stated need** and explain the concern. Use risk to choose the response: mention it alongside the provisional assessment for low-risk work; pause for confirmation when the work is substantial, directional, or outside clear authorization.
+
+## Report
+
+State the need used as the review basis and whether it is confirmed or inferred. Identify the parts supported by it, the red flags and evidence found, and what belongs in the current MVP versus what can wait. For an inferred premise, include the provisional conclusion with that premise so the user can confirm or correct both together.

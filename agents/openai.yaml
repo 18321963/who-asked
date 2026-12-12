@@ -1,5 +1,5 @@
 interface:
-  display_name: "As Requested"
-  short_description: "Do exactly what was asked — nothing extra"
+  display_name: "Who Asked?"
+  short_description: "Trace tasks and changes to user needs"
 policy:
   allow_implicit_invocation: true
